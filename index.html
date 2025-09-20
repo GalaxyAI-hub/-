@@ -1,0 +1,651 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星河 - 个人超级智能体导师</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0A0A0A',
+                        secondary: '#6E6E73',
+                        accent: '#2D7FF9',
+                        light: '#F5F5F7'
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .transition-navbar {
+                transition: background-color 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-primary antialiased">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-navbar py-6 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-semibold tracking-tight">星河</a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-10 items-center">
+                <a href="#about" class="text-secondary hover:text-primary transition-colors">关于</a>
+                <a href="#courses" class="text-secondary hover:text-primary transition-colors">课程体系</a>
+                <a href="#philosophy" class="text-secondary hover:text-primary transition-colors">理念</a>
+                <a href="#cases" class="text-secondary hover:text-primary transition-colors">案例</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-primary focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden absolute top-full left-0 w-full bg-white shadow-lg py-4 px-6">
+            <div class="flex flex-col space-y-4">
+                <a href="#about" class="text-secondary hover:text-primary transition-colors py-2">关于</a>
+                <a href="#courses" class="text-secondary hover:text-primary transition-colors py-2">课程体系</a>
+                <a href="#philosophy" class="text-secondary hover:text-primary transition-colors py-2">理念</a>
+                <a href="#cases" class="text-secondary hover:text-primary transition-colors py-2">案例</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="pt-36 pb-20 md:pt-48 md:pb-32 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight mb-6">
+                    打造个人超级智能体<br>
+                    <span class="text-accent">让你的经验价值千万</span>
+                </h1>
+                <p class="text-secondary text-lg md:text-xl mb-8 max-w-lg text-balance">
+                    AI时代的个人成长导师，专注于小而美的超级自营，实践AI一人公司，助你实现时间和财富自由。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#courses" class="bg-primary text-white px-8 py-3 rounded-full text-center font-medium hover:bg-opacity-90 transition-all">
+                        了解课程体系
+                    </a>
+                    <a href="#about" class="border border-primary text-primary px-8 py-3 rounded-full text-center font-medium hover:bg-primary hover:text-white transition-all">
+                        认识星河
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl">
+                    <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/a25213327e394c5e85a99dd95e74b6fc.jpeg~tplv-a9rns2rl98-24-95-exif:960:960.jpeg?rcl=20250919205521E71023B3F5A94FD006BB&amp;rk3s=8e244e95&amp;rrcfp=8a172a1a&amp;x-expires=1758891322&amp;x-signature=yHyOZuzhbBFRAg75AXxdqzH%2BjBw%3D" alt="星河老师" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 身份标签 -->
+    <section class="py-16 bg-light px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-lift">
+                    <div class="text-accent text-3xl mb-4">
+                        <i class="fa fa-robot"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">AI 超级智能体导师</h3>
+                    <p class="text-secondary">驾驭AI技术，成为AI时代的引领者而非被动接受者</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-lift">
+                    <div class="text-accent text-3xl mb-4">
+                        <i class="fa fa-line-chart"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">知识变现专家</h3>
+                    <p class="text-secondary">将个人经验与知识转化为可持续的收入来源</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-lift">
+                    <div class="text-accent text-3xl mb-4">
+                        <i class="fa fa-rocket"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">超级自营 SOP 专家</h3>
+                    <p class="text-secondary">打造小而美的个人商业闭环，实现一人公司的高效运营</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于部分 -->
+    <section id="about" class="py-20 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">关于星河</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-3/5">
+                    <p class="text-lg mb-6">
+                        英国利兹大学商学院本硕，深耕企业创投与咨询12年，为500强企业提供咨询及员工提效培训，帮助100+小微企业和1000+学员创新商业模式。
+                    </p>
+                    <p class="text-lg mb-6">
+                        擅长商业洞察、高端思维、实战增效，手把手教学，开思路、重实操、好上手，让学员获得感强，实现1.1倍增长人生。
+                    </p>
+                    <p class="text-lg font-medium mb-8">
+                        使命愿景：在智能化浪潮中，专注于小而美的超级自营，实践AI一人公司，让千万普通人通过效率杠杆和思维重构，成为个人超级智能体，实现时间和财富自由。
+                    </p>
+                    
+                    <!-- 助教二维码模块 -->
+                    <div class="bg-light p-6 rounded-xl text-center">
+                        <p class="text-secondary mb-4">扫码添加课程助教，获取专属学习资料</p>
+                        <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/f2df5467be6541f4ba6660a022eacf3b.png~tplv-a9rns2rl98-24:720:720.png?rcl=20250920071340BB844BB4A2EDC6DB7766&amp;rk3s=8e244e95&amp;rrcfp=8a172a1a&amp;x-expires=1758928421&amp;x-signature=To0MN%2Fddg6oYoC5EX06UG3Zr%2Fyg%3D" alt="课程助教二维码" class="w-48 mx-auto">
+                    </div>
+                </div>
+                
+                <div class="md:w-2/5">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/717ec41252364f3e8c3cd87c7d2aae7b~tplv-a9rns2rl98-image.image?rcl=2025092011242591BCEB8F1D0F885DEDD1&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1758943466&amp;x-signature=GRnnzKvKgi1L6g9g1ucsNZRJdXA%3D" alt="星河老师照片" class="rounded-lg shadow-md hover-lift">
+                        <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/daa1bab1cc16450d8e7540d5e3fb9115.png~tplv-a9rns2rl98-24-95-exif:960:960.jpeg?rcl=20250919205521E71023B3F5A94FD006BB&amp;rk3s=8e244e95&amp;rrcfp=8a172a1a&amp;x-expires=1758891322&amp;x-signature=NC51TcYqPfZzX0twwqwBILL7O%2Bk%3D" alt="星河老师照片" class="rounded-lg shadow-md mt-8 hover-lift">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 课程体系 -->
+    <section id="courses" class="py-20 bg-light px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">课程体系</h2>
+                <p class="text-secondary text-lg max-w-2xl mx-auto">系统化的课程设计，帮助你从0到1打造个人超级智能体，实现知识变现</p>
+                <div class="w-20 h-1 bg-accent mx-auto mt-4"></div>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- 超级自营1.0（纯文字版） -->
+                <a href="system-1.html" class="block">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover-lift p-10 md:p-12">
+                        <div class="flex flex-col">
+                            <span class="text-accent font-medium mb-3 self-start">阶段一</span>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-6">超级自营1.0</h3>
+                            <h4 class="text-xl font-semibold mb-6">打造IP商业闭环</h4>
+                            
+                            <div class="grid md:grid-cols-2 gap-x-12 gap-y-6">
+                                <div>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>开窍悟道：一人公司的打法</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>财富的真相：一切财富都来源于自己的时间</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>传统的创业模式：风险大、门槛高</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>超级自营模式：0成本打造AI个人IP公司</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>底层逻辑的改变：AI革命带来的新质生产力</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>创业必备的"圆"能力模型：原点、半径、夹角</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>设计并开始副业：找到超级长板与独特定位</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>打造第一个小爆款：对标拆解与内容制作</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-6 border-t border-gray/10 flex items-center text-accent font-medium">
+                                <span>查看详细内容</span>
+                                <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- 超级自营2.0（纯文字版） -->
+                <a href="system-2.html" class="block">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm hover-lift p-10 md:p-12">
+                        <div class="flex flex-col">
+                            <span class="text-accent font-medium mb-3 self-start">阶段二</span>
+                            <h3 class="text-2xl md:text-3xl font-bold mb-6">超级自营2.0</h3>
+                            <h4 class="text-xl font-semibold mb-6">从1到100: 效率×概率=提高胜率</h4>
+                            
+                            <div class="grid md:grid-cols-2 gap-x-12 gap-y-6">
+                                <div>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>规模法则、效率革命和内容创造</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>利用AI、代码无许可杠杆进行效率放大</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>打造智能体工作流，实现降维打击</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>AI数字团队：一个人可以干一个传统公司</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>效率革命：爆款文案、办公、设计智能体</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>内容创造SOP：知识库与知识付费方法论</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>知识体系、思维体系的构建</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fa fa-check text-accent mt-1 mr-3"></i>
+                                            <span>思考模型、能力模型</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-6 border-t border-gray/10 flex items-center text-accent font-medium">
+                                <span>查看详细内容</span>
+                                <i class="fa fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心理念 -->
+    <section id="philosophy" class="py-20 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">核心理念</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-12">
+                <!-- 流量思维 -->
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover-lift">
+                    <div class="text-accent text-3xl mb-6">
+                        <i class="fa fa-random"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">流量思维</h3>
+                    <p class="text-secondary mb-6">
+                        流量不是数字，而是人心聚合。在数字化时代，理解流量的本质就是理解人性渴望与需求。
+                    </p>
+                    
+                    <h4 class="font-semibold mb-4">流量体系构建</h4>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>直播流程设计与执行</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>销售策略与转化技巧</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>精准投放策略与执行</span>
+                        </li>
+                    </ul>
+                    
+                    <h4 class="font-semibold mb-3">实践原则</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>价值先行：内容必须为用户创造真实价值</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>精准定位：深度理解目标群体，精准触达需求</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>持续运营：流量获取只是开始，用户运营才是关键</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray/10">
+                        <p class="text-secondary italic mb-2">"流量是手段,不是目的。真正的目标是通过流量创造价值,实现商业变现。"</p>
+                        <p class="font-medium">— 星河</p>
+                    </div>
+                </div>
+                
+                <!-- 商业哲学 -->
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover-lift">
+                    <div class="text-accent text-3xl mb-6">
+                        <i class="fa fa-balance-scale"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">商业哲学</h3>
+                    <p class="text-secondary mb-6">
+                        一人公司不是孤军奋战，而是一种高效的商业模式。通过个人品牌的建立，实现知识的商业化变现。
+                    </p>
+                    <h4 class="font-semibold mb-3">核心要素</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>个人品牌：建立专业形象和权威性</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>内容创造：持续输出有价值的内容</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>流量获取：通过多渠道获得精准流量</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                            <span>商业变现：将流量转化为实际收益</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 个人超级智能体 -->
+                <div class="bg-white p-10 rounded-2xl shadow-sm hover-lift">
+                    <div class="text-accent text-3xl mb-6">
+                        <i class="fa fa-cogs"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6">个人超级智能体</h3>
+                    <p class="text-secondary mb-8 max-w-3xl">
+                        AI新人类不是被技术取代的人，而是能够驾驭AI技术的人。真正的竞争力在于理解如何将AI工具应用于实际场景，创造更大的价值。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div>
+                            <h4 class="font-semibold text-xl mb-5">AI教育理念</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                                    <span>普及化教育：降低AI技术的门槛</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                                    <span>实用性导向：专注于AI工具的实际应用</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-circle text-xs text-accent mt-1.5 mr-3"></i>
+                                    <span>商业化思维：将AI技能转化为商业价值</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-xl mb-5">AI工具矩阵</h4>
+                            <div class="grid grid-cols-1 gap-4">
+                                <div class="bg-light p-5 rounded-lg">
+                                    <h5 class="font-medium mb-2">内容创作</h5>
+                                    <p class="text-secondary text-sm">ChatGPT、Claude、Deepseek、Kimi2等</p>
+                                </div>
+                                <div class="bg-light p-5 rounded-lg">
+                                    <h5 class="font-medium mb-2">图像生成</h5>
+                                    <p class="text-secondary text-sm">Midjourney、DALL·E、Stable Diffusion等</p>
+                                </div>
+                                <div class="bg-light p-5 rounded-lg">
+                                    <h5 class="font-medium mb-2">视频制作</h5>
+                                    <p class="text-secondary text-sm">Runway、Pika Labs、剪映</p>
+                                </div>
+                                <div class="bg-light p-5 rounded-lg">
+                                    <h5 class="font-medium mb-2">数据分析</h5>
+                                    <p class="text-secondary text-sm">Python、Jupyter、各类AI分析工具</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 pt-6 border-t border-gray/10 text-center">
+                        <p class="text-accent font-medium italic">
+                            "让每个学员成为AI时代的'个人超级智能体，当别人还在努力奔跑而我们已经起飞'"
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学员案例 -->
+    <section id="cases" class="py-20 bg-light px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">学员案例</h2>
+                <p class="text-secondary text-lg max-w-2xl mx-auto">看看他们如何通过超级自营模式实现蜕变</p>
+                <div class="w-20 h-1 bg-accent mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 案例1（小D） -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="relative mr-4">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/dec197d981ba4d6cbe963bd580c87208~tplv-a9rns2rl98-image.image?rcl=2025092008344186A22BA63EB40DDB806D&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1758933283&amp;x-signature=9tK1Y26IWDY93RkI1uhfu3gykR0%3D" alt="小D头像" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">小D：朋友圈营销课程</h3>
+                            <p class="text-secondary text-sm">从月入1000到年入百万</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>精准定位朋友圈运营这一细分空白领域</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>从99元入门课升级至999元训练营</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>多平台分发，叠加一对一咨询服务</span>
+                        </li>
+                    </ul>
+                    <p class="font-medium">成果：1年半内从月入1000元成长为收入媲美上市公司CEO</p>
+                </div>
+                
+                <!-- 案例2（周总） -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="relative mr-4">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/8fa92205abed40c3b3b649015668033f~tplv-a9rns2rl98-image.image?rcl=2025092008352330B730C7B4D1D5A7A587&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1758933325&amp;x-signature=9pWAMB6G6%2FOiYWYI4cRQKh6siKE%3D" alt="周总头像" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">周总：烟酒店老板转型</h3>
+                            <p class="text-secondary text-sm">从"企业老板"转为"烟酒店盈利导师"</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>身份重塑，梳理经营经验并分享</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>客户关系从"求加盟"变为"付费取经"</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>半年内零成本招商95家</span>
+                        </li>
+                    </ul>
+                    <p class="font-medium">成果：招商效率提升9倍，获行业峰会邀请分享</p>
+                </div>
+                
+                <!-- 案例3（黄老师 - 女性） -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="relative mr-4">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/b69fd4ff875e4b59ac80741879a9ffcf~tplv-a9rns2rl98-image.image?rcl=2025092008355373AA4EAE3D7327C0B659&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1758933354&amp;x-signature=3GsMSNTw%2FJuixN3Np8k3iD3Yt7s%3D" alt="黄老师头像" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">黄老师：学生职业规划</h3>
+                            <p class="text-secondary text-sm">从0到团队化运营的垂直领域创业</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>聚焦"学生职业规划"细分领域</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>免费社群+公开课测试需求，再推出定制化课程</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>形成"定位-输出-运营-变现"四步法</span>
+                        </li>
+                    </ul>
+                    <p class="font-medium">成果：从无固定办公场所起步，成功组建运营团队</p>
+                </div>
+                
+                <!-- 案例4（设计师小小 - 男性） -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm hover-lift">
+                    <div class="flex items-center mb-6">
+                        <div class="relative mr-4">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/e8c6455f520c4c09af5e5c1bfb8c493c~tplv-a9rns2rl98-image.image?rcl=2025092008361324FBE0F423665B56AA26&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1758933375&amp;x-signature=oFC5n8oJeveK%2BFMERELXTo%2F9Sp0%3D" alt="设计师小小头像" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm">
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold">设计师小小：Logo设计专家</h3>
+                            <p class="text-secondary text-sm">从"全能接单"到"Logo设计专家"</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>放弃低价散单，聚焦高价值的Logo设计</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>客单价从2000元提升至1万元以上</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-right text-accent mt-1 mr-3"></i>
+                            <span>阶梯定价策略，筛选高付费能力客户</span>
+                        </li>
+                    </ul>
+                    <p class="font-medium">成果：客单价提升5倍，建立细分领域竞争壁垒</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-10 bg-black text-white/60 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <p class="text-lg font-medium text-white">星河</p>
+                    <p class="mt-2">打造个人超级智能体，让你的经验价值千万</p>
+                </div>
+                <div class="flex space-x-8">
+                    <a href="#about" class="hover:text-white transition-colors">关于</a>
+                    <a href="#courses" class="hover:text-white transition-colors">课程</a>
+                    <a href="#philosophy" class="hover:text-white transition-colors">理念</a>
+                    <a href="#cases" class="hover:text-white transition-colors">案例</a>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-8 text-center">
+                <p>© 2023 星河个人品牌. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+                ? '<i class="fa fa-bars text-xl"></i>' 
+                : '<i class="fa fa-times text-xl"></i>';
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    menuBtn.innerHTML = '<i class="fa fa-bars text-xl"></i>';
+                }
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body></html>
